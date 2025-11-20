@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import students</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+  <h1>Import students</h1>
+
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li class="field-errors">{{ message.tags }}: {{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Upload and import</button>
+  </form>
+
+  <p><a href="{% url 'core:index' %}">Back to students</a></p>
+</body>
+</html>

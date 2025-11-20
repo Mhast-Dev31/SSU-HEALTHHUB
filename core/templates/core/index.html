@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSU HealthHub — Students</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+
+  <h1>Students</h1>
+
+  {% if user.is_authenticated %}
+    <div>Welcome, {{ user.username }} —
+      <a href="{% url 'admin:index' %}">Admin</a> |
+      <a href="{% url 'admin:logout' %}">Logout</a>
+    </div>
+  {% else %}
+    <div><a href="{% url 'admin:login' %}">Login</a></div>
+  {% endif %}
+
+  <form method="get">
+    <input name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search student...">
+    <button type="submit">Search</button>
+  </form>
+
+  <div><a href="{% url 'admin:index' %}">Manage students in Admin</a></div>
+
+  <ul>
+    {% for s in students %}
+      <li>
+        <a href="{% url 'core:student_detail' s.pk %}">
+          {{ s.student_id }} — {{ s.first_name }} {{ s.last_name }}
+        </a>
+      </li>
+    {% empty %}
+      <li>No students found.</li>
+    {% endfor %}
+  </ul>
+
+</body>
+</html>

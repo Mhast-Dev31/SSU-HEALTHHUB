@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add record for {{ student.first_name }}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+
+  <h1>Add record for {{ student.first_name }} {{ student.last_name }}</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <fieldset>
+      <legend>Record</legend>
+      {{ form.as_p }}
+    </fieldset>
+
+    <fieldset>
+      <legend>Attachments (up to 5)</legend>
+
+      {{ formset.management_form }}
+
+      {% for f in formset %}
+        <div class="attachment-row">
+          <div>{{ f.file.label_tag }} {{ f.file }}</div>
+          <div>{{ f.description.label_tag }} {{ f.description }}</div>
+          {% if f.errors %}
+            <div class="field-errors">{{ f.errors }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <button type="submit">Save record</button>
+  </form>
+
+  <p><a href="{% url 'core:student_detail' student.pk %}">Back</a></p>
+
+</body>
+</html>

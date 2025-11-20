@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ student.first_name }} {{ student.last_name }}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+
+  <h1>{{ student.student_id }} — {{ student.first_name }} {{ student.last_name }}</h1>
+
+  <p>Email: {{ student.email }}</p>
+  <p>Contact: {{ student.contact_number }}</p>
+  <p>Address: {{ student.address }}</p>
+
+  <h2>Medical Records</h2>
+
+  <a href="{% url 'core:record_create' student.pk %}">Add new record</a>
+
+  <ul>
+    {% for r in records %}
+      <li>
+        <strong>{{ r.visit_date }}</strong>
+        <p><strong>Complaint:</strong> {{ r.complaint }}</p>
+        <p><strong>Diagnosis:</strong> {{ r.diagnosis }}</p>
+        <p><strong>Treatment:</strong> {{ r.treatment }}</p>
+
+        <h4>Attachments:</h4>
+        <ul>
+          {% for a in r.attachments.all %}
+            <li>
+              <a href="{{ a.file.url }}">{{ a.file.name }}</a>
+              {% if a.description %} — {{ a.description }}{% endif %}
+            </li>
+          {% empty %}
+            <li>No attachments</li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% empty %}
+      <li>No records yet.</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{% url 'core:index' %}">Back</a></p>
+
+</body>
+</html>
